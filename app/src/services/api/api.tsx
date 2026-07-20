@@ -2,6 +2,11 @@ import { Singleflight } from "@/helpers/singleflight";
 import { useAuth } from "@/store/auth";
 import axios from "axios";
 
+export const api = axios.create({
+    baseURL: process.env.BUN_PUBLIC_API_URL,
+    timeout: 5000,
+});
+
 declare module "axios" {
     export interface InternalAxiosRequestConfig {
         _retryCount?: number;
@@ -9,18 +14,13 @@ declare module "axios" {
     }
 }
 
-const MAX_RETRIES = 3;
-
-const api = axios.create({
-    baseURL: process.env.BUN_PUBLIC_API_URL,
-    timeout: 5000,
-});
-
 const refreshSigleflight = new Singleflight({
-    url: `${process.env.BUN_PUBLIC_API_URL}/refresh`,
+    url: `${process.env.BUN_PUBLIC_API_URL}/auth/refresh`,
     method: "POST",
     withCredentials: true,
 });
+
+const MAX_RETRIES = 3;
 
 api.interceptors.request.use(
     async (config) => {
@@ -41,11 +41,11 @@ api.interceptors.request.use(
         config.headers.set("Authorization", `Bearer ${token}`);
         return config;
     },
-    (error) => Promise.reject(error)
+    (error: any) => Promise.reject(error)
 );
 
 api.interceptors.response.use(
-    (response) => response,
+    (response: any) => response,
     async (error: unknown) => {
         if (!axios.isAxiosError(error)) {
             return Promise.reject(error);
@@ -72,3 +72,8 @@ api.interceptors.response.use(
         return Promise.reject(error);
     }
 );
+
+export const getAccount = async () => {
+    const resp = await api.get("/account")
+    return resp.data
+}

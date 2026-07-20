@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { Main } from "./views/Main";
 import { Login } from "./views/Login";
 import { useAuth } from "./store/auth";
+import { Account } from "./views/Account";
 
 export const router = createBrowserRouter([
     {
@@ -22,6 +23,10 @@ export const router = createBrowserRouter([
     {
         path: "/refresh",
         element: <Dbg />,
+    },
+    {
+        path: "/account",
+        element: <Account />,
     },
 ]);
 

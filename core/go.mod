@@ -4,7 +4,7 @@ go 1.25.10
 
 require (
 	github.com/OpenRouterTeam/go-sdk v0.5.12
-	github.com/cxrtisxl/gonstruct v0.0.0-20260713140112-1f4f4e1ba2e5
+	github.com/cxrtisxl/gonstruct v0.0.0-20260720070352-3a9c8ce9eb81
 	github.com/jackc/pgx/v5 v5.10.0
 	github.com/joho/godotenv v1.5.1
 	github.com/markbates/goth v1.82.0

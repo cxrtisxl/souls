@@ -14,13 +14,13 @@ var errHandler = gtools.DefaultErrorHandler
 func Run() {
 	mux := http.NewServeMux()
 
-	authInit(mux, "/account")
+	authInit(mux, "/discover")
 	var private = auth.Middleware
 
-	mux.Handle("GET /account", errHandler(private(AccountHandler)))
+	mux.Handle("GET /user", errHandler(private(UserHandler)))
 
 	corsService := cors.New(
-		[]string{os.Getenv("UI_DOMAIN")},
+		[]string{os.Getenv("APP_DOMAIN")},
 		[]string{"GET", "POST"},
 		[]string{"Content-Type", "Authorization"},
 	)

@@ -3,7 +3,8 @@
 
 @theme {
   --color-bg: white;
-  --color-bg-secondary: #f4f4f5;
+  --color-bg-placeholder: white;
+  --color-bg-secondary: #27272a;
   --color-text: #18181b;
   --color-text-secondary: #71717a;
   --color-border: #e4e4e7;
@@ -13,6 +14,7 @@
 
 .dark {
   --color-bg: #18181b;
+  --color-bg-placeholder: #121212;
   --color-bg-secondary: #27272a;
   --color-text: #fafafa;
   --color-text-secondary: #a1a1aa;

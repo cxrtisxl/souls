@@ -10,9 +10,9 @@ import (
 	"github.com/cxrtisxl/souls/core/entities"
 )
 
-var AccountHandler = gtools.HandlerFunc(accountHandler)
+var UserHandler = gtools.HandlerFunc(userHandler)
 
-func accountHandler(w http.ResponseWriter, r *http.Request) error {
+func userHandler(w http.ResponseWriter, r *http.Request) error {
 	id, ok := auth.UserID(r.Context())
 	if !ok {
 		return &httptools.StatusError{
@@ -20,12 +20,15 @@ func accountHandler(w http.ResponseWriter, r *http.Request) error {
 			Err:  errors.New("wasn't able to retrieve user id from the context"),
 		}
 	}
-	account := entities.AccountById(id)
-	accb, err := json.Marshal(account)
+	user, err := entities.UserById(id)
+	if err != nil {
+		return err
+	}
+	userb, err := json.Marshal(user)
 	if err != nil {
 		return err
 	}
 	w.Header().Set("Content-Type", "application/json")
-	w.Write(accb)
+	w.Write(userb)
 	return nil
 }

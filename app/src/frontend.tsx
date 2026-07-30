@@ -8,12 +8,10 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { ThemeProvider } from "./theme";
-import { BrowserRouter } from "react-router";
-
 import { RouterProvider } from "react-router/dom";
 import { router } from "./router";
-import "./index.css";
-import { App } from "./components/App";
+
+import { App } from "./presentation/App";
 
 const elem = document.getElementById("root")!;
 const app = (

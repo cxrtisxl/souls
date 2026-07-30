@@ -17,7 +17,7 @@ func authInit(mux *http.ServeMux, redirect string) {
 	var err error
 	auth, err = gauth.NewWebOAuthJWT(
 		os.Getenv("BASE_DOMAIN"),
-		os.Getenv("UI_DOMAIN")+redirect,
+		os.Getenv("APP_DOMAIN")+redirect,
 		http.SameSiteNoneMode,
 		entities.UserFromOAuth,
 		[]goth.ProviderConfig{

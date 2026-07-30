@@ -1,8 +1,8 @@
+import { useAuth } from "@/states/auth";
 import { GoogleLogoIcon } from "@phosphor-icons/react";
-import { Button } from "./button/Button";
-import { useAuth } from "@/store/auth";
+import { Button } from "@/presentation/components/button";
 
-export function Auth() {
+export function AuthOptionsBlock() {
     const auth = useAuth((state) => state.auth);
 
     return (
@@ -13,5 +13,5 @@ export function Auth() {
                 variant="primary"
                 onClick={() => auth("oauth_google")} />
         </>
-    );
+    )
 }

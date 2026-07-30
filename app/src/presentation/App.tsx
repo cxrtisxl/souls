@@ -1,16 +1,15 @@
-import { useAuth } from "@/store/auth";
+import { useLoginFlow } from "@/flows";
 import { useEffect, type ReactNode } from "react";
 
 export function App({ children }: { children: ReactNode }) {
-    const refresh = useAuth((state) => state.refresh);
+    const run = useLoginFlow((s) => s.run);
 
-    useEffect(() => {
-        refresh();
-    }, []);
+    useEffect(() => { run() }, []);
 
     return (
         <>
             {children}
         </>
     );
+
 }

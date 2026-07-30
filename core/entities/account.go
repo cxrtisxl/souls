@@ -1,14 +1,9 @@
 package entities
 
+// Embedding is ommited
 type Account struct {
-	User
-}
-
-func AccountById(id string) Account {
-	a := Account{
-		User: User{
-			ID: id,
-		},
-	}
-	return a
+	ID          string `json:"id"`
+	UserId      string `json:"-"` // Should be ommited
+	Content     string `json:"content"`
+	ContactData Links  `json:"links"`
 }

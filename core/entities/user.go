@@ -17,7 +17,6 @@ import (
 type User struct {
 	ID      string    `json:"id"`
 	Email   string    `json:"email"`
-	Name    string    `json:"name"`
 	Created time.Time `json:"created"`
 }
 
@@ -43,7 +42,20 @@ func UserFromOAuth(user *authenticator.User) (string, *httptools.StatusError) {
 	return u.ID, nil
 }
 
-func TryNewUser(email string) (*User, error) {
+func UserById(id string) (User, error) {
+	u := User{
+		ID: id,
+	}
+	row := services.DB.QueryRow(
+		context.Background(),
+		`select email, created from users where id = $1`,
+		u.ID,
+	)
+	err := row.Scan(&u.Email, &u.Created)
+	return u, err
+}
+
+func TryNewUser(email string) (User, error) {
 	u := User{
 		ID:    tools.GenID(),
 		Email: email,
@@ -56,5 +68,5 @@ func TryNewUser(email string) (*User, error) {
 		u.ID, email,
 	)
 	err := row.Scan(&u.ID, &u.Created)
-	return &u, err
+	return u, err
 }

@@ -1,33 +1,58 @@
 import { createBrowserRouter } from "react-router";
 import { logout as authLogout } from "./services/auth";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 
-import { Main } from "./views/Main";
-import { Login } from "./views/Login";
-import { useAuth } from "./store/auth";
-import { Account } from "./views/Account";
+import {
+    Main,
+    Login,
+    Account,
+    Discover,
+    Career,
+    Date,
+    Onboarding
+} from "./presentation/pages";
 
 export const router = createBrowserRouter([
     {
+        // Main landing page
         path: "/",
         element: <Main />,
     },
     {
+        // Login page
         path: "/login",
         element: <Login />,
     },
     {
-        path: "/logout",
-        element: <Logout />,
-    },
-    {
-        path: "/refresh",
-        element: <Dbg />,
-    },
-    {
+        // Account Page
         path: "/account",
         element: <Account />,
     },
+    {
+        // Search and results
+        path: "/discover",
+        element: <Discover />,
+    },
+    {
+        // Search and results
+        path: "/career",
+        element: <Career />,
+    },
+    {
+        // Search and results
+        path: "/date",
+        element: <Date />,
+    },
+    {
+        // Search and results
+        path: "/onboarding",
+        element: <Onboarding />,
+    },
+    // {
+    //     // Debug only - remove
+    //     path: "/logout",
+    //     element: <Logout />,
+    // },
 ]);
 
 export function Logout() {
@@ -39,18 +64,4 @@ export function Logout() {
     }, []);
 
     return <div>Logout</div>
-}
-
-export function Dbg() {
-    const authRefresh = useAuth((state) => state.refresh);
-    const token = useAuth((state) => state.accessToken);
-
-    useEffect(() => {
-        async function getToken() {
-            await authRefresh();
-        };
-        getToken();
-    }, []);
-
-    return <div>{token}</div>
 }

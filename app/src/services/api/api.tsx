@@ -1,6 +1,12 @@
 import { Singleflight } from "@/helpers/singleflight";
-import { useAuth } from "@/store/auth";
+import { useAuth } from "@/states/auth";
 import axios from "axios";
+
+// TODO add retries
+export const apiPublic = axios.create({
+    baseURL: process.env.BUN_PUBLIC_API_URL,
+    timeout: 5000,
+});
 
 export const api = axios.create({
     baseURL: process.env.BUN_PUBLIC_API_URL,
@@ -21,24 +27,40 @@ const refreshSigleflight = new Singleflight({
 });
 
 const MAX_RETRIES = 3;
+class AuthFailedError extends Error { }
 
 api.interceptors.request.use(
     async (config) => {
-        let token = useAuth.getState().accessToken;
-        if (!token) {
-            const resp = await refreshSigleflight.request();
-            if (resp.status !== 200) {
-                useAuth.setState({ authorized: false, accessToken: null })
-                return Promise.reject(new Error(`${resp.status}`));
+        console.log("sending", config)
+        let accessToken = useAuth.getState().accessToken;
+        if (!accessToken) {
+            let token: string | null = null;
+            try {
+                const resp = await refreshSigleflight.request();
+                token = resp?.data?.["access_token"] ?? null;
+            } catch (e) {
+                if (!axios.isAxiosError(e)) throw e;
+
+                if (e.response?.status === 401) {
+                    useAuth.getState().reset();
+                    config._authRetried = true;
+                }
+                throw new axios.AxiosError(
+                    e.message,
+                    e.code,
+                    config, // - maintaining flags and context
+                    e.request,
+                    e.response, // - status from refresh request
+                );
             }
-            if (!resp.data['access_token']) {
-                useAuth.setState({ authorized: false, accessToken: null })
-                return Promise.reject(new Error(`${500}`));
+            if (!token) {
+                useAuth.getState().reset();
+                throw new AuthFailedError("refresh failed");
             }
-            useAuth.setState({ authorized: true, accessToken: resp.data['access_token'] })
-            token = useAuth.getState().accessToken;
+            useAuth.setState({ authorized: true, accessToken: token });
+            accessToken = token;
         }
-        config.headers.set("Authorization", `Bearer ${token}`);
+        config.headers.set("Authorization", `Bearer ${accessToken}`);
         return config;
     },
     (error: any) => Promise.reject(error)
@@ -72,8 +94,3 @@ api.interceptors.response.use(
         return Promise.reject(error);
     }
 );
-
-export const getAccount = async () => {
-    const resp = await api.get("/account")
-    return resp.data
-}

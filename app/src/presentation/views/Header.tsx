@@ -28,9 +28,7 @@ export function Header() {
         <div className="w-full h-18 px-24 border-2 flex justify-between items-center">
             <div>LOGO</div>
             <div className="flex justify-between">
-                <Link className="px-5" to="/discover">Discover</Link>
-                <Link className="px-5" to="/career">Career</Link>
-                <Link className="px-5" to="/date">Date</Link>
+                <Link className="px-5" to="/feeds">Feeds</Link>
             </div>
             <HeaderLoginAccountButton />
         </div>

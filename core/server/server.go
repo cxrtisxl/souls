@@ -18,6 +18,9 @@ func Run() {
 	var private = auth.Middleware
 
 	mux.Handle("GET /user", errHandler(private(UserHandler)))
+	mux.Handle("GET /feed", errHandler(FeedHandler))
+	mux.Handle("GET /feed_enriched", errHandler(FeedEnrichedHandler))
+	mux.Handle("GET /posts", errHandler(PostsHandler))
 
 	corsService := cors.New(
 		[]string{os.Getenv("APP_DOMAIN")},

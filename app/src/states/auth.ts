@@ -1,3 +1,4 @@
+import { Singleflight } from '@/helpers/singleflight'
 import { create, createStore } from 'zustand'
 import { persist } from 'zustand/middleware'
 
@@ -9,8 +10,9 @@ type State = {
 }
 
 type Action = {
-    reset: () => void
     auth: (provider: Provider) => void
+    logout: () => void
+    reset: () => void
     refresh: () => Promise<void>
 }
 
@@ -28,20 +30,31 @@ function fetchRefresh(): Promise<Response> {
     return refreshRequest;
 }
 
+const logoutSigleflight = new Singleflight({
+    url: `${process.env.BUN_PUBLIC_API_URL}/auth/logout`,
+    method: "POST",
+    withCredentials: true,
+});
+
 export const useAuth = create<State & Action>()(
     persist(
-        (set) => ({
+        (set, get) => ({
             authorized: false,
             accessToken: null,
-
-            reset: () => {
-                set(() => ({ authorized: false, accessToken: null }));
-            },
 
             auth: (provider: Provider) => {
                 if (provider === "oauth_google") {
                     window.location.href = `${process.env.BUN_PUBLIC_API_URL}/auth/google`
                 }
+            },
+
+            logout: async () => {
+                await logoutSigleflight.request();
+                get().reset();
+            },
+
+            reset: () => {
+                set(() => ({ authorized: false, accessToken: null }));
             },
 
             refresh: async () => {

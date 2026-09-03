@@ -6,9 +6,7 @@ import {
     Main,
     Login,
     Account,
-    Discover,
-    Career,
-    Date,
+    Feeds,
     Onboarding
 } from "./presentation/pages";
 
@@ -29,22 +27,10 @@ export const router = createBrowserRouter([
         element: <Account />,
     },
     {
-        // Search and results
-        path: "/discover",
-        element: <Discover />,
+        path: "/feeds",
+        element: <Feeds />,
     },
     {
-        // Search and results
-        path: "/career",
-        element: <Career />,
-    },
-    {
-        // Search and results
-        path: "/date",
-        element: <Date />,
-    },
-    {
-        // Search and results
         path: "/onboarding",
         element: <Onboarding />,
     },

@@ -1,10 +1,10 @@
 import { Header } from "../views"
 
-export function Date() {
+export function Feeds() {
     return (
         <>
             <Header />
-            <h1 className="text-4xl underline">Date</h1>
+            <h1 className="text-4xl underline">Feeds</h1>
         </>
     )
 }

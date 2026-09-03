@@ -6,6 +6,8 @@ github.com/cxrtisxl/gonstruct v0.0.0-20260713140112-1f4f4e1ba2e5 h1:Dsqk+jwX5W3y
 github.com/cxrtisxl/gonstruct v0.0.0-20260713140112-1f4f4e1ba2e5/go.mod h1:T/fzimNFN9T8O/sia3bjFsr20aWZq4P2nOb6m8rsQ6s=
 github.com/cxrtisxl/gonstruct v0.0.0-20260720070352-3a9c8ce9eb81 h1:cnY+cwNba6VP94bbb3XtOBwnu38XxSSKngblm+OMlt0=
 github.com/cxrtisxl/gonstruct v0.0.0-20260720070352-3a9c8ce9eb81/go.mod h1:T/fzimNFN9T8O/sia3bjFsr20aWZq4P2nOb6m8rsQ6s=
+github.com/cxrtisxl/gonstruct v0.0.0-20260801073853-0d9fcec29bd4 h1:wILZPs+5N09IIodo/KDvRkDYcPnXtQLaRKiFyvcfdc0=
+github.com/cxrtisxl/gonstruct v0.0.0-20260801073853-0d9fcec29bd4/go.mod h1:T/fzimNFN9T8O/sia3bjFsr20aWZq4P2nOb6m8rsQ6s=
 github.com/cxrtisxl/goth v0.0.0-20260625165014-2a3317f91c52 h1:MYoAuTI4dESYq8vFL+1UnSB0SLGAczKnETogkbTpMPo=
 github.com/cxrtisxl/goth v0.0.0-20260625165014-2a3317f91c52/go.mod h1:HzAbdnKIhyj+w/gr7Qc1vhEkJRzwdWm5RUqKww7cP5k=
 github.com/davecgh/go-spew v1.1.0/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=

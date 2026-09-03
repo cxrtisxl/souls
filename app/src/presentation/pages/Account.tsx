@@ -12,7 +12,7 @@ export function Account() {
     const isLoading = useLoginFlow((s) => s.active);
     const isAuthorized = useAuth((s) => s.authorized);
     const user = useUser();
-    const logout = useAuth((s) => s.reset);
+    const logout = useAuth((s) => s.logout);
     const navigate = useNavigate();
 
     useEffect(() => {

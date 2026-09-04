@@ -15,9 +15,10 @@ func Run() {
 	mux := http.NewServeMux()
 
 	authInit(mux, "/discover")
-	var private = auth.Middleware
+	private := auth.Middleware
 
 	mux.Handle("GET /user", errHandler(private(UserHandler)))
+	mux.Handle("GET /profile", errHandler(UserProfileHandler))
 	mux.Handle("GET /feed", errHandler(FeedHandler))
 	mux.Handle("GET /feed_enriched", errHandler(FeedEnrichedHandler))
 	mux.Handle("GET /posts", errHandler(PostsHandler))

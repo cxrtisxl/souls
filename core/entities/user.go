@@ -23,9 +23,9 @@ type User struct {
 }
 
 type UserProfile struct {
-	ID        string    `json:"id"`
-	Handle    string    `json:"handle"`
-	CreatedAt time.Time `json:"created_at"`
+	ID        string     `json:"id"`
+	Handle    string     `json:"handle"`
+	CreatedAt *time.Time `json:"created_at,omitempty"`
 }
 
 func UserProfileBy(id string, handle string) (UserProfile, error) {
@@ -36,7 +36,7 @@ func UserProfileBy(id string, handle string) (UserProfile, error) {
 	return UserProfile{
 		ID:        u.ID,
 		Handle:    u.Handle,
-		CreatedAt: u.CreatedAt,
+		CreatedAt: &u.CreatedAt,
 	}, nil
 }
 

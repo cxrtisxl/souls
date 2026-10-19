@@ -22,6 +22,7 @@ func Run() {
 	mux.Handle("GET /feed", errHandler(FeedHandler))
 	mux.Handle("GET /feed_enriched", errHandler(FeedEnrichedHandler))
 	mux.Handle("GET /posts", errHandler(PostsHandler))
+	mux.Handle("GET /comments", errHandler(CommentsHandler))
 
 	corsService := cors.New(
 		[]string{os.Getenv("APP_DOMAIN")},

@@ -7,6 +7,7 @@ import (
 
 	gtools "github.com/cxrtisxl/gonstruct/httptools"
 	"github.com/cxrtisxl/souls/core/entities"
+	"github.com/cxrtisxl/souls/core/tools"
 )
 
 var PostsHandler = gtools.HandlerFunc(postsHandler)
@@ -22,9 +23,9 @@ func postsHandler(w http.ResponseWriter, r *http.Request) error {
 		}
 	}
 	cursor := r.URL.Query().Get("cursor")
-	posts, err := entities.PostsByFeedID(feed, 2, cursor)
+	posts, err := entities.PostsByFeedID(feed, 2, cursor, 2)
 	if err != nil {
-		if postError, ok := err.(*entities.PostError); ok {
+		if postError, ok := err.(*tools.CursorError); ok {
 			if postError.Code == 233 {
 				return &gtools.StatusError{
 					Code: 400,

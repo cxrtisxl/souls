@@ -5,12 +5,13 @@ import (
 	"fmt"
 
 	"github.com/cxrtisxl/souls/core/services"
+	"github.com/cxrtisxl/souls/core/tools"
 )
 
 type Feed struct {
-	ID    string `json:"id"`
-	Name  string `json:"name"`
-	Posts *Posts `json:"posts,omitempty"`
+	ID    string                      `json:"id"`
+	Name  string                      `json:"name"`
+	Posts *tools.CursorResponse[Post] `json:"posts,omitempty"`
 }
 
 type FeedError struct {
@@ -90,12 +91,12 @@ func FeedByIdEnriched(ID string, postsLimit int) (Feed, error) {
 
 	if len(posts) == postsLimit+1 {
 		last := posts[len(posts)-1]
-		feed.Posts = &Posts{
+		feed.Posts = &tools.CursorResponse[Post]{
 			Items: posts[:len(posts)-1],
 			Next:  last.Cursor(),
 		}
 	} else {
-		feed.Posts = &Posts{
+		feed.Posts = &tools.CursorResponse[Post]{
 			Items: posts,
 			Next:  "",
 		}
